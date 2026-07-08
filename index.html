@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="天气预报 - 实时天气与未来天气预报" />
+    <title>天气预报</title>
+    <link rel="preconnect" href="https://fonts.googleapis.cn" />
+    <link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+    <link
+      href="https://fonts.googleapis.cn/css2?family=Inter:wght@200;300;400;500;600&family=Noto+Sans+SC:wght@200;300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/main.css" />
+  </head>
+  <body>
+  
+    <div id="bg-gradient" class="bg-gradient sunny"></div>
+
+    <div id="app" class="app-container">
+
+      <header class="search-header">
+        <div class="search-wrapper">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="M21 21l-4.35-4.35" />
+            </svg>
+            <input
+              type="text"
+              id="city-input"
+              class="city-input"
+              placeholder="搜索城市..."
+              autocomplete="off"
+            />
+            <button id="search-btn" class="search-btn" title="搜索">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+          <button id="location-btn" class="location-btn" title="使用当前位置">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+              <circle cx="12" cy="9" r="2.5" />
+            </svg>
+          </button>
+        </div>
+
+
+        <div id="search-suggestions" class="search-suggestions hidden"></div>
+
+
+        <div id="search-history" class="search-history hidden">
+          <div class="history-header">
+            <span class="history-title">最近搜索</span>
+            <button id="clear-history-btn" class="clear-history-btn">清除</button>
+          </div>
+          <div id="history-list" class="history-list"></div>
+        </div>
+      </header>
+
+
+      <div id="loading" class="loading-container hidden">
+        <div class="loading-dots">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <p class="loading-text">正在获取天气数据...</p>
+      </div>
+
+
+      <div id="error-msg" class="error-container hidden">
+        <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 8v4M12 16h.01" />
+        </svg>
+        <p id="error-text" class="error-text"></p>
+        <button id="retry-btn" class="retry-btn">重试</button>
+      </div>
+
+
+      <main id="weather-content" class="weather-content hidden">
+
+        <section class="current-weather">
+          <div class="current-weather-main">
+            <div class="current-location">
+              <h1 id="city-name" class="city-name">--</h1>
+              <p id="current-date" class="current-date">--</p>
+            </div>
+            <div class="current-temp-wrapper">
+              <div id="weather-icon" class="weather-icon-large"></div>
+              <span id="current-temp" class="current-temp">--</span>
+            </div>
+            <p id="weather-desc" class="weather-desc">--</p>
+          </div>
+
+
+          <div class="weather-details">
+            <div class="detail-item">
+              <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" />
+              </svg>
+              <div class="detail-info">
+                <span class="detail-label">体感温度</span>
+                <span id="feels-like" class="detail-value">--</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+              </svg>
+              <div class="detail-info">
+                <span class="detail-label">湿度</span>
+                <span id="humidity" class="detail-value">--</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2" />
+              </svg>
+              <div class="detail-info">
+                <span class="detail-label">风速</span>
+                <span id="wind-speed" class="detail-value">--</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5" />
+                <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+              </svg>
+              <div class="detail-info">
+                <span class="detail-label">紫外线指数</span>
+                <span id="uv-index" class="detail-value">--</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <section class="forecast-section">
+          <h2 class="section-title">未来天气</h2>
+          <div id="forecast-list" class="forecast-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/js/app.js"></script>
+  </body>
+</html>
